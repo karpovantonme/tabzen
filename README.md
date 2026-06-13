@@ -13,8 +13,11 @@ Save messy browser sessions, sort them into color-coded spaces, and free up RAM,
 
 </div>
 
-> **Screenshot placeholder.** Drop a dashboard screenshot or a short GIF at `docs/screenshot.png` and it will render here.
-> <!-- ![TabZen dashboard](docs/screenshot.png) -->
+<div align="center">
+
+![TabZen dashboard — schematic preview, tab titles and URLs blurred for privacy](docs/screenshot.png)
+
+</div>
 
 ## What it is
 
