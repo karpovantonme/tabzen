@@ -1,0 +1,114 @@
+/* src/animations.css — micro-interactions library
+   Ported from ui_kits/dashboard/animations.css.
+   Entry animations re-enabled for real-Chrome use (HANDOFF §6). */
+
+/* Keyframes */
+@keyframes tz-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tz-fade-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes tz-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes tz-scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes tz-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes tz-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  50%      { box-shadow: 0 0 0 4px transparent; }
+}
+@keyframes tz-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes tz-breathe {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 0.85; }
+}
+@keyframes tz-draw-check {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tz-rise {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* —— Page entry stagger: enabled for real product use (HANDOFF §6).
+   In a real Chrome the keyframes play; this gives a fade-up cascade
+   on dashboard load and on view switches. —— */
+[data-stagger] > * { animation: tz-fade-up 380ms var(--ease-out) backwards; }
+[data-stagger] > *:nth-child(1)  { animation-delay: 0ms; }
+[data-stagger] > *:nth-child(2)  { animation-delay: 50ms; }
+[data-stagger] > *:nth-child(3)  { animation-delay: 100ms; }
+[data-stagger] > *:nth-child(4)  { animation-delay: 150ms; }
+[data-stagger] > *:nth-child(5)  { animation-delay: 200ms; }
+[data-stagger] > *:nth-child(6)  { animation-delay: 250ms; }
+[data-stagger] > *:nth-child(7)  { animation-delay: 300ms; }
+[data-stagger] > *:nth-child(8)  { animation-delay: 350ms; }
+[data-stagger] > *:nth-child(n+9) { animation-delay: 400ms; }
+
+/* —— Greeting + affirmation: entry animations —— */
+.tz-greet-anim { animation: tz-fade-down 420ms var(--ease-out) backwards; }
+.tz-affirm-anim { animation: tz-breathe 6s ease-in-out infinite; }
+.tz-affirm-cross { animation: tz-fade-in 600ms var(--ease-out) backwards; }
+
+/* —— Theme crossfade: applied to root briefly when theme changes —— */
+.tz-theme-switching * { transition: background-color 280ms var(--ease-out), color 280ms var(--ease-out), border-color 280ms var(--ease-out) !important; }
+
+/* —— Sidebar active dot pulse (one-shot when activated) —— */
+.space-item.active .dot {
+  animation: tz-pop 360ms var(--ease-snap);
+}
+
+/* —— Chevron rotation on expand —— */
+.tz-chev-anim { transition: transform 280ms var(--ease-snap); }
+.tz-chev-anim.open { transform: rotate(90deg); }
+
+/* —— Session card hover lift —— */
+.session-card.v2 {
+  transition: transform 240ms var(--ease-out), border-color 240ms var(--ease-out), background-color 240ms var(--ease-out);
+}
+.session-card.v2:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-border-base);
+}
+
+/* When expanded, the inner tab grid items stagger in */
+.session-tabs[data-tabstagger] > * {
+  transition: transform 160ms var(--ease-out);
+}
+.session-tabs[data-tabstagger] > *:hover { transform: translateY(-1px); }
+
+/* —— Tab chip hover —— */
+.tab-chip {
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.tab-chip:hover { transform: translateY(-1px); }
+
+/* —— Save button success: check-mark draws in —— */
+.tz-check { stroke-dasharray: 14; stroke-dashoffset: 14; animation: tz-draw-check 320ms var(--ease-snap) forwards; }
+
+/* —— Buttons: press shrink —— */
+.tb-btn:active, .popup-btn:active, .mini-btn:active { transform: scale(0.97); }
+.tb-btn, .popup-btn, .mini-btn { transition: transform 80ms ease-out, background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+
+/* —— Memory bar saved counter: subtle moon wiggle —— */
+@keyframes tz-moon-tilt {
+  0%, 100% { transform: rotate(-8deg); }
+  50%      { transform: rotate(8deg); }
+}
+.saved-chip .moon { display:inline-block; animation: tz-moon-tilt 4s ease-in-out infinite; transform-origin: center; }
+
+/* —— Toast slide-in —— */
+.toast { animation: tz-fade-up 320ms var(--ease-snap); }

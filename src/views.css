@@ -1,0 +1,138 @@
+/* src/views.css — Stats + Archive view styles + sidebar view-switcher
+   Ported from ui_kits/dashboard/views.css. Uses CSS vars from themes.css. */
+
+/* —— STATS —— */
+
+.stats-view { padding: 24px 0 40px; }
+.stats-view .eyebrow { display:block; font-size: 10px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--color-txt-muted); margin-bottom: 12px; }
+
+.stats-hero {
+  padding: 28px 32px 28px;
+  background: var(--color-canvas-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 20px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.stats-hero::after {
+  content: ''; position: absolute; inset: -40px -40px auto auto;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-muted) 0%, transparent 70%);
+  pointer-events: none; opacity: 0.6;
+}
+.stats-hero h2 {
+  margin: 0 0 22px;
+  font-family: var(--font-serif);
+  font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
+  color: var(--color-txt-primary);
+  position: relative;
+}
+.stats-hero h2 .hl { color: var(--color-accent); }
+.stats-hero h2 .moon { display:inline-block; margin-left: 6px; animation: tz-moon-tilt 4s ease-in-out infinite; transform-origin: center; }
+
+.hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+.hero-stats .hs { display:flex; flex-direction: column; gap: 4px; }
+.hero-stats .hs b { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--color-accent-bright); letter-spacing: -0.02em; line-height: 1; }
+.hero-stats .hs span { font-size: 11px; color: var(--color-txt-tertiary); }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+
+.stats-card {
+  padding: 18px 22px;
+  background: var(--color-canvas-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+}
+
+/* Top domains list */
+.top-domains { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.top-domains li { display: grid; grid-template-columns: 14px 10px 1.2fr 1.5fr auto; gap: 10px; align-items: center; font-size: 12px; }
+.top-domains .rank { font-family: var(--font-mono); font-size: 10px; color: var(--color-txt-muted); }
+.top-domains .dot { width: 8px; height: 8px; border-radius: 999px; }
+.top-domains .dom { color: var(--color-txt-primary); font-weight: 500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.top-domains .bar { height: 5px; background: var(--color-canvas-elevated); border-radius: 999px; overflow: hidden; }
+.top-domains .bar-fill { display:block; height: 100%; border-radius: 999px; transition: width 600ms var(--ease-out); }
+.top-domains .ct { font-family: var(--font-mono); font-size: 11px; color: var(--color-txt-tertiary); justify-self: end; min-width: 24px; text-align: right; }
+
+/* Heatmap card footnote */
+.stats-card .footnote { margin: 14px 0 0; font-size: 11px; color: var(--color-txt-tertiary); font-style: italic; }
+
+/* Space activity bars */
+.space-bars { display: flex; flex-direction: column; gap: 10px; }
+.space-bar { display: grid; grid-template-columns: 180px 1fr auto; gap: 14px; align-items: center; font-size: 12px; }
+.space-bar .lbl { display:flex; align-items:center; gap: 8px; color: var(--color-txt-primary); }
+.space-bar .lbl .dot { width: 8px; height: 8px; border-radius: 999px; }
+.space-bar .bar { height: 6px; background: var(--color-canvas-elevated); border-radius: 999px; overflow: hidden; }
+.space-bar .bar-fill { display:block; height: 100%; border-radius: 999px; transition: width 600ms var(--ease-out); }
+.space-bar .ct { font-family: var(--font-mono); font-size: 11px; color: var(--color-txt-tertiary); }
+
+/* Stats empty state */
+.stats-empty, .archive-empty { text-align: center; padding: 60px 0; color: var(--color-txt-muted); }
+.stats-empty .big, .archive-empty .big { font-size: 36px; opacity: 0.3; }
+.stats-empty p, .archive-empty p { margin: 12px 0 4px; font-size: 14px; color: var(--color-txt-tertiary); }
+.stats-empty .sub, .archive-empty .sub { margin: 0; font-size: 12px; }
+
+/* —— ARCHIVE —— */
+.archive-view { padding: 24px 0 40px; }
+.archive-view .eyebrow { display:block; font-size: 10px; font-weight: 600; letter-spacing: 0.10em; text-transform: uppercase; color: var(--color-txt-muted); margin-bottom: 8px; }
+
+.archive-hero { padding: 24px 0 18px; border-bottom: 1px solid var(--color-border-subtle); margin-bottom: 20px; }
+.archive-hero h2 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--color-txt-primary); }
+.archive-hero p { margin: 0; font-size: 13px; color: var(--color-txt-tertiary); }
+
+.archive-list { display: flex; flex-direction: column; gap: 8px; }
+.archive-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  background: var(--color-canvas-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  transition: opacity 220ms var(--ease-out), border-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.archive-row:hover { opacity: 1 !important; border-color: var(--color-border-base); transform: translateX(2px); }
+.archive-row .age-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+.archive-row .body { flex: 1; min-width: 0; }
+.archive-row .ttl { font-family: var(--font-serif); font-size: 15px; font-weight: 600; color: var(--color-txt-primary); letter-spacing: -0.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.archive-row .meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--color-txt-tertiary); flex-wrap: wrap; }
+.archive-row .meta > * { white-space: nowrap; }
+.archive-row .meta .sep { color: var(--color-txt-muted); }
+.archive-row .meta .space-label { color: var(--color-txt-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; }
+.archive-row .meta .days { color: var(--color-danger); opacity: 0.7; }
+
+.archive-row .acts { display:flex; gap: 6px; flex-shrink: 0; }
+.archive-row .acts .restore {
+  display:inline-flex; align-items:center; gap: 6px;
+  padding: 6px 12px; border-radius: 8px;
+  background: var(--color-accent-muted); color: var(--color-accent);
+  border: 1px solid rgba(217,179,108, 0.20); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-sans);
+}
+.archive-row .acts .restore:hover { background: rgba(217,179,108, 0.22); }
+.archive-row .acts .forget {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: transparent; color: var(--color-txt-muted);
+  border: 1px solid var(--color-border-subtle); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.archive-row .acts .forget:hover { color: var(--color-danger); border-color: var(--color-danger); }
+
+/* View switcher in sidebar (top) */
+.view-switcher { display: flex; flex-direction: column; gap: 2px; padding: 0 0 12px; margin-bottom: 8px; border-bottom: 1px solid var(--color-border-subtle); }
+.view-switcher .vi {
+  display:flex; align-items:center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px;
+  font-size: 13px; color: var(--color-txt-secondary);
+  background: transparent; border: 0; cursor: pointer; text-align: left; font-family: var(--font-sans);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.view-switcher .vi:hover { background: var(--color-canvas-elevated); color: var(--color-txt-primary); }
+.view-switcher .vi.active { background: var(--color-canvas-hover); color: var(--color-txt-primary); }
+.view-switcher .vi .ic { width: 16px; flex-shrink: 0; display:flex; align-items:center; }
+.view-switcher .vi .nm { flex: 1; }
+.view-switcher .vi .ct { font-size: 11px; color: var(--color-txt-muted); }
+.view-switcher .vi.active .ic { color: var(--color-accent); }
+
+.view-switcher.compact { padding-bottom: 6px; }
+.view-switcher.compact .vi { justify-content: center; padding: 8px 0; }
+.view-switcher.compact .vi .nm, .view-switcher.compact .vi .ct { display: none; }

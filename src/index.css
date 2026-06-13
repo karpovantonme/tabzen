@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "./themes/themes.css";
+@import "./components/kit.css";
+@import "./views.css";
+@import "./animations.css";
+
+/* ============================================================
+   Tailwind theme registration.
+   These tokens carry warm-dark default values so Tailwind v4
+   generates the bg-/text-/border- utilities. The actual per-theme
+   values are overridden via [data-theme="..."] blocks in themes.css —
+   utilities reference var(--color-*), so theme switching just works.
+   ============================================================ */
+@theme {
+  /* Fonts */
+  --font-sans:  'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, "Times New Roman", serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Canvas — 6 elevation steps */
+  --color-canvas-deep:     #0E0E10;
+  --color-canvas-base:     #131316;
+  --color-canvas-elevated: #1B1A1E;
+  --color-canvas-surface:  #232228;
+  --color-canvas-hover:    #2C2A30;
+  --color-canvas-active:   #353339;
+
+  /* Text — 4 levels */
+  --color-txt-primary:   #ECE9E2;
+  --color-txt-secondary: #A8A29A;
+  --color-txt-tertiary:  #6E6A62;
+  --color-txt-muted:     #4A463E;
+
+  /* Borders */
+  --color-border-subtle: rgba(255,255,255,0.04);
+  --color-border-base:   rgba(255,255,255,0.07);
+  --color-border-strong: rgba(255,255,255,0.12);
+
+  /* Accent */
+  --color-accent:          #D9B36C;
+  --color-accent-bright:   #E5C284;
+  --color-accent-muted:    rgba(217,179,108,0.15);
+  --color-accent-subtle:   rgba(217,179,108,0.08);
+  --color-accent-contrast: #0E0E10;
+
+  /* Semantic */
+  --color-danger:        #C9827A;
+  --color-danger-muted:  rgba(201,130,122,0.15);
+  --color-success:       #7AA88E;
+  --color-success-muted: rgba(122,168,142,0.15);
+  --color-warn:          #D9B36C;
+  --color-info:          #7AA8A0;
+  --color-info-muted:    rgba(122,168,160,0.15);
+
+  /* Space colors — 15, shared across themes */
+  --color-space-media:    oklch(0.65 0.10 290);
+  --color-space-projects: oklch(0.65 0.10 140);
+  --color-space-crypto:   oklch(0.65 0.10 45);
+  --color-space-learning: oklch(0.65 0.10 220);
+  --color-space-personal: oklch(0.65 0.10 0);
+  --color-space-amber:    oklch(0.70 0.12 55);
+  --color-space-orange:   oklch(0.68 0.13 30);
+  --color-space-coral:    oklch(0.66 0.13 15);
+  --color-space-rose:     oklch(0.66 0.10 350);
+  --color-space-violet:   oklch(0.64 0.10 280);
+  --color-space-indigo:   oklch(0.60 0.10 250);
+  --color-space-teal:     oklch(0.65 0.08 180);
+  --color-space-emerald:  oklch(0.62 0.10 150);
+  --color-space-lime:     oklch(0.68 0.11 100);
+  --color-space-slate:    oklch(0.62 0.04 230);
+
+  /* Back-compat aliases — existing JSX still uses bg-warm / text-rose-accent.
+     Migrate gradually; do NOT remove until all classes are updated. */
+  --color-warm:        var(--color-accent);
+  --color-warm-bright: var(--color-accent-bright);
+  --color-warm-muted:  var(--color-accent-muted);
+  --color-warm-subtle: var(--color-accent-subtle);
+  --color-rose-accent: var(--color-danger);
+  --color-rose-muted:  var(--color-danger-muted);
+}
+
+@utility animate-fade-in {
+  animation: fadeIn 300ms ease-out;
+}
+@utility animate-spin {
+  animation: spin 1s linear infinite;
+}

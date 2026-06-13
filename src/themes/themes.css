@@ -1,0 +1,578 @@
+/* ============================================================
+   TabZen — Design System
+   Colors, Type, Tokens
+   ============================================================
+   This file defines:
+   - Google Font imports (Instrument Sans + Fraunces)
+   - Base palette + 5 themes (data-theme attribute on :root)
+   - Semantic typography classes
+   - Tokens for radii, shadows, spacing, motion
+   ============================================================ */
+
+/* — Fonts — self-hosted, no external requests. Latin + Cyrillic subsets. ——
+   Inter (UI sans) + Lora (display serif) + JetBrains Mono (mono).
+   Variable fonts; browser picks the subset per character via unicode-range. */
+
+/* Inter — UI sans */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin.woff2') format('woff2-variations');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-cyrillic.woff2') format('woff2-variations');
+  font-weight: 100 900; font-style: normal; font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* Lora — display serif (headings, affirmations) */
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-latin.woff2') format('woff2-variations');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-cyrillic.woff2') format('woff2-variations');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-latin-italic.woff2') format('woff2-variations');
+  font-weight: 400 700; font-style: italic; font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/fonts/lora-cyrillic-italic.woff2') format('woff2-variations');
+  font-weight: 400 700; font-style: italic; font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* JetBrains Mono — mono */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jbmono-latin.woff2') format('woff2-variations');
+  font-weight: 100 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jbmono-cyrillic.woff2') format('woff2-variations');
+  font-weight: 100 800; font-style: normal; font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* — Base tokens (shared across all themes) ————————————————————— */
+:root {
+  /* Font stacks */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: 'Lora', Georgia, "Times New Roman", serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale (px values — used inside component CSS / tailwind classes) */
+  --fs-9:   9px;
+  --fs-10: 10px;
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+  --fs-48: 48px;
+
+  /* Tracking */
+  --tracking-tight:  -0.02em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.04em;
+  --tracking-eyebrow: 0.10em;  /* uppercase eyebrows */
+
+  /* Line heights */
+  --lh-tight: 1.1;
+  --lh-snug:  1.25;
+  --lh-body:  1.5;
+
+  /* Radii */
+  --r-xs:  4px;
+  --r-sm:  6px;
+  --r-md:  8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-2xl:20px;
+  --r-pill: 999px;
+
+  /* Spacing scale (4px base) */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Motion */
+  --ease-out:   cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in:    cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-snap:  cubic-bezier(0.3, 1.4, 0.5, 1);
+  --t-fast:   120ms;
+  --t-base:   200ms;
+  --t-slow:   320ms;
+
+  /* Hit targets — accessibility floor */
+  --hit-min: 32px;        /* small icon button */
+  --hit-comfy: 40px;      /* main buttons */
+
+  /* Universal space-color hues (shared across themes — adjusted via L in oklch) */
+  --hue-media:     290;
+  --hue-projects:  140;
+  --hue-crypto:     45;
+  --hue-learning:  220;
+  --hue-personal:    0;
+  --hue-amber:      55;
+  --hue-orange:     30;
+  --hue-coral:      15;
+  --hue-rose:      350;
+  --hue-violet:    280;
+  --hue-indigo:    250;
+  --hue-teal:      180;
+  --hue-emerald:   150;
+  --hue-lime:      100;
+  --hue-slate:     230;
+}
+
+/* ============================================================
+   THEME 1 — «Тёплая тьма» / Warm Dark   [default]
+   Cozy late-night workspace. Tan-gold accent, near-black canvas.
+   ============================================================ */
+:root,
+[data-theme="warm-dark"] {
+  /* Canvas — 5 elevation steps, dark to lighter */
+  --color-canvas-deep:     #0E0E10;
+  --color-canvas-base:     #131316;
+  --color-canvas-elevated: #1B1A1E;
+  --color-canvas-surface:  #232228;
+  --color-canvas-hover:    #2C2A30;
+  --color-canvas-active:   #353339;
+
+  /* Text — 4 levels */
+  --color-txt-primary:   #ECE9E2;
+  --color-txt-secondary: #A8A29A;
+  --color-txt-tertiary:  #6E6A62;
+  --color-txt-muted:     #4A463E;
+
+  /* Borders — additive whites */
+  --color-border-subtle: rgba(255,255,255,0.04);
+  --color-border-base:   rgba(255,255,255,0.07);
+  --color-border-strong: rgba(255,255,255,0.12);
+
+  /* Accent — Warm gold (signature) */
+  --color-accent:        #D9B36C;
+  --color-accent-bright: #E5C284;
+  --color-accent-muted:  rgba(217,179,108, 0.15);
+  --color-accent-subtle: rgba(217,179,108, 0.08);
+  --color-accent-contrast: #0E0E10; /* text on accent */
+
+  /* Semantic */
+  --color-danger:        #C9827A;
+  --color-danger-muted:  rgba(201,130,122, 0.15);
+  --color-success:       #7AA88E;
+  --color-success-muted: rgba(122,168,142, 0.15);
+  --color-warn:          #D9B36C;
+  --color-info:          #7AA8A0;     /* teal — used for "sleep" state */
+  --color-info-muted:    rgba(122,168,160, 0.15);
+
+  /* Selection */
+  --selection-bg: rgba(217,179,108, 0.30);
+
+  /* Shadow color (additive on dark) */
+  --shadow-color: 0 0 0;
+  --shadow-strength-1: 0.32;
+  --shadow-strength-2: 0.42;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   THEME 2 — «Бумага» / Soft Light
+   Warm cream paper, espresso ink, terracotta accent.
+   For people who don't tolerate dark UIs.
+   ============================================================ */
+[data-theme="paper-light"] {
+  --color-canvas-deep:     #EFE9DA;
+  --color-canvas-base:     #F4EFE2;
+  --color-canvas-elevated: #FBF7EC;
+  --color-canvas-surface:  #FFFFFF;
+  --color-canvas-hover:    #EDE6D4;
+  --color-canvas-active:   #E2DAC4;
+
+  --color-txt-primary:   #1A1812;
+  --color-txt-secondary: #4A453C;
+  --color-txt-tertiary:  #7C7669;
+  --color-txt-muted:     #B0A998;
+
+  --color-border-subtle: rgba(26,24,18, 0.06);
+  --color-border-base:   rgba(26,24,18, 0.10);
+  --color-border-strong: rgba(26,24,18, 0.18);
+
+  --color-accent:        #B85638;
+  --color-accent-bright: #C66647;
+  --color-accent-muted:  rgba(184,86,56, 0.12);
+  --color-accent-subtle: rgba(184,86,56, 0.06);
+  --color-accent-contrast: #FFFFFF;
+
+  --color-danger:        #A23E33;
+  --color-danger-muted:  rgba(162,62,51, 0.10);
+  --color-success:       #3E7A55;
+  --color-success-muted: rgba(62,122,85, 0.12);
+  --color-warn:          #B85638;
+  --color-info:          #3E7A6F;
+  --color-info-muted:    rgba(62,122,111, 0.12);
+
+  --selection-bg: rgba(184,86,56, 0.22);
+
+  --shadow-color: 60 40 20;
+  --shadow-strength-1: 0.10;
+  --shadow-strength-2: 0.16;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   THEME 3 — «OLED Чёрный» / Pure Black
+   True #000 background, one electric accent. OLED-friendly.
+   ============================================================ */
+[data-theme="oled-black"] {
+  --color-canvas-deep:     #000000;
+  --color-canvas-base:     #050505;
+  --color-canvas-elevated: #0E0E0E;
+  --color-canvas-surface:  #161616;
+  --color-canvas-hover:    #1F1F1F;
+  --color-canvas-active:   #292929;
+
+  --color-txt-primary:   #FFFFFF;
+  --color-txt-secondary: #B8B5AC;
+  --color-txt-tertiary:  #6E6B63;
+  --color-txt-muted:     #3A382F;
+
+  --color-border-subtle: rgba(255,255,255,0.05);
+  --color-border-base:   rgba(255,255,255,0.10);
+  --color-border-strong: rgba(255,255,255,0.18);
+
+  --color-accent:        #FFB454;
+  --color-accent-bright: #FFC872;
+  --color-accent-muted:  rgba(255,180,84, 0.16);
+  --color-accent-subtle: rgba(255,180,84, 0.08);
+  --color-accent-contrast: #000000;
+
+  --color-danger:        #FF6B6B;
+  --color-danger-muted:  rgba(255,107,107, 0.15);
+  --color-success:       #5FD9A8;
+  --color-success-muted: rgba(95,217,168, 0.15);
+  --color-warn:          #FFB454;
+  --color-info:          #5FD9C9;
+  --color-info-muted:    rgba(95,217,201, 0.15);
+
+  --selection-bg: rgba(255,180,84, 0.32);
+
+  --shadow-color: 0 0 0;
+  --shadow-strength-1: 0.50;
+  --shadow-strength-2: 0.65;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   THEME 4 — «Редакционная» / Editorial
+   Magazine vibe. Slate-blue canvas, plum-rose accent,
+   serif Fraunces leans heavier.
+   ============================================================ */
+[data-theme="editorial"] {
+  --color-canvas-deep:     #14171B;
+  --color-canvas-base:     #191D22;
+  --color-canvas-elevated: #232830;
+  --color-canvas-surface:  #2A2F38;
+  --color-canvas-hover:    #333944;
+  --color-canvas-active:   #3D4450;
+
+  --color-txt-primary:   #ECE6D9;
+  --color-txt-secondary: #B3ADA1;
+  --color-txt-tertiary:  #837E72;
+  --color-txt-muted:     #5B564B;
+
+  --color-border-subtle: rgba(236,230,217, 0.05);
+  --color-border-base:   rgba(236,230,217, 0.09);
+  --color-border-strong: rgba(236,230,217, 0.16);
+
+  --color-accent:        #C98EA1;
+  --color-accent-bright: #D9A2B3;
+  --color-accent-muted:  rgba(201,142,161, 0.15);
+  --color-accent-subtle: rgba(201,142,161, 0.07);
+  --color-accent-contrast: #14171B;
+
+  --color-danger:        #C9706A;
+  --color-danger-muted:  rgba(201,112,106, 0.15);
+  --color-success:       #8DAA8E;
+  --color-success-muted: rgba(141,170,142, 0.15);
+  --color-warn:          #D9B36C;
+  --color-info:          #7AA8A0;
+  --color-info-muted:    rgba(122,168,160, 0.15);
+
+  --selection-bg: rgba(201,142,161, 0.28);
+
+  --shadow-color: 5 10 20;
+  --shadow-strength-1: 0.35;
+  --shadow-strength-2: 0.48;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   THEME 5 — «Природная» / Forest Sage
+   Moss canvas, sand text, sage-green accent.
+   Calm, grounded, low-stimulation.
+   ============================================================ */
+[data-theme="forest-sage"] {
+  --color-canvas-deep:     #1E2722;
+  --color-canvas-base:     #232C26;
+  --color-canvas-elevated: #2C342E;
+  --color-canvas-surface:  #353D36;
+  --color-canvas-hover:    #3E4640;
+  --color-canvas-active:   #475049;
+
+  --color-txt-primary:   #E8DFC8;
+  --color-txt-secondary: #B5AE96;
+  --color-txt-tertiary:  #847E68;
+  --color-txt-muted:     #5A5544;
+
+  --color-border-subtle: rgba(232,223,200, 0.05);
+  --color-border-base:   rgba(232,223,200, 0.09);
+  --color-border-strong: rgba(232,223,200, 0.16);
+
+  --color-accent:        #B9C99A;
+  --color-accent-bright: #CAD9AC;
+  --color-accent-muted:  rgba(185,201,154, 0.15);
+  --color-accent-subtle: rgba(185,201,154, 0.07);
+  --color-accent-contrast: #1E2722;
+
+  --color-danger:        #C2785A;
+  --color-danger-muted:  rgba(194,120,90, 0.15);
+  --color-success:       #8FA876;
+  --color-success-muted: rgba(143,168,118, 0.15);
+  --color-warn:          #D9B36C;
+  --color-info:          #6FA59B;
+  --color-info-muted:    rgba(111,165,155, 0.15);
+
+  --selection-bg: rgba(185,201,154, 0.28);
+
+  --shadow-color: 10 20 10;
+  --shadow-strength-1: 0.35;
+  --shadow-strength-2: 0.45;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   THEME 6 — «Чистый белый» / Pure White
+   Minimalist B&W. Linear / Vercel vibe. For people who want
+   absolute neutrality — no warmth, no chromaticity, just contrast.
+   ============================================================ */
+[data-theme="pure-white"] {
+  --color-canvas-deep:     #FFFFFF;
+  --color-canvas-base:     #FAFAF9;
+  --color-canvas-elevated: #FFFFFF;
+  --color-canvas-surface:  #F5F4F2;
+  --color-canvas-hover:    #ECEAE6;
+  --color-canvas-active:   #E2DFD8;
+
+  --color-txt-primary:   #0A0A0A;
+  --color-txt-secondary: #555550;
+  --color-txt-tertiary:  #8C8A85;
+  --color-txt-muted:     #B5B3AE;
+
+  --color-border-subtle: rgba(10,10,10, 0.05);
+  --color-border-base:   rgba(10,10,10, 0.10);
+  --color-border-strong: rgba(10,10,10, 0.18);
+
+  --color-accent:        #1A1A1A;
+  --color-accent-bright: #000000;
+  --color-accent-muted:  rgba(26,26,26, 0.07);
+  --color-accent-subtle: rgba(26,26,26, 0.04);
+  --color-accent-contrast: #FFFFFF;
+
+  --color-danger:        #B23A3A;
+  --color-danger-muted:  rgba(178,58,58, 0.10);
+  --color-success:       #2E7755;
+  --color-success-muted: rgba(46,119,85, 0.10);
+  --color-warn:          #B85638;
+  --color-info:          #2E6680;
+  --color-info-muted:    rgba(46,102,128, 0.10);
+
+  --selection-bg: rgba(26,26,26, 0.15);
+
+  --shadow-color: 0 0 0;
+  --shadow-strength-1: 0.06;
+  --shadow-strength-2: 0.12;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   THEME 7 — «Роза» / Rose Blush
+   Warm blush canvas, deep rose accent, warm brown ink.
+   Sophisticated pink — not bubblegum. Glossier / Mansur Gavriel vibe.
+   ============================================================ */
+[data-theme="rose-blush"] {
+  --color-canvas-deep:     #F4E1DD;
+  --color-canvas-base:     #F8E8E3;
+  --color-canvas-elevated: #FCEFEB;
+  --color-canvas-surface:  #FFFFFF;
+  --color-canvas-hover:    #EAD0C9;
+  --color-canvas-active:   #E0BFB7;
+
+  --color-txt-primary:   #3D2A26;
+  --color-txt-secondary: #735850;
+  --color-txt-tertiary:  #A88B82;
+  --color-txt-muted:     #C9B0A8;
+
+  --color-border-subtle: rgba(61,42,38, 0.06);
+  --color-border-base:   rgba(61,42,38, 0.10);
+  --color-border-strong: rgba(61,42,38, 0.18);
+
+  --color-accent:        #C24E6A;
+  --color-accent-bright: #D87090;
+  --color-accent-muted:  rgba(194,78,106, 0.13);
+  --color-accent-subtle: rgba(194,78,106, 0.07);
+  --color-accent-contrast: #FFFFFF;
+
+  --color-danger:        #A23E33;
+  --color-danger-muted:  rgba(162,62,51, 0.12);
+  --color-success:       #6E8C5A;
+  --color-success-muted: rgba(110,140,90, 0.13);
+  --color-warn:          #B8782F;
+  --color-info:          #6F8B9B;
+  --color-info-muted:    rgba(111,139,155, 0.13);
+
+  --selection-bg: rgba(194,78,106, 0.22);
+
+  --shadow-color: 80 30 40;
+  --shadow-strength-1: 0.10;
+  --shadow-strength-2: 0.16;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   Space colors — palette shared by all themes
+   These are the 15 colors users assign to «Пространства».
+   Hues kept stable; lightness adapts to theme automatically
+   because all themes use mid-tone fills against varied canvases.
+   ============================================================ */
+:root {
+  --color-space-media:     oklch(0.65 0.10 var(--hue-media));
+  --color-space-projects:  oklch(0.65 0.10 var(--hue-projects));
+  --color-space-crypto:    oklch(0.65 0.10 var(--hue-crypto));
+  --color-space-learning:  oklch(0.65 0.10 var(--hue-learning));
+  --color-space-personal:  oklch(0.65 0.10 var(--hue-personal));
+  --color-space-amber:     oklch(0.70 0.12 var(--hue-amber));
+  --color-space-orange:    oklch(0.68 0.13 var(--hue-orange));
+  --color-space-coral:     oklch(0.66 0.13 var(--hue-coral));
+  --color-space-rose:      oklch(0.66 0.10 var(--hue-rose));
+  --color-space-violet:    oklch(0.64 0.10 var(--hue-violet));
+  --color-space-indigo:    oklch(0.60 0.10 var(--hue-indigo));
+  --color-space-teal:      oklch(0.65 0.08 var(--hue-teal));
+  --color-space-emerald:   oklch(0.62 0.10 var(--hue-emerald));
+  --color-space-lime:      oklch(0.68 0.11 var(--hue-lime));
+  --color-space-slate:     oklch(0.62 0.04 var(--hue-slate));
+}
+
+/* ============================================================
+   Semantic typography classes (use directly OR via tailwind utility classes)
+   ============================================================ */
+
+.ds-h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+  color: var(--color-accent);
+}
+.ds-h2 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-24);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-snug);
+  color: var(--color-accent);
+}
+.ds-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-txt-primary);
+}
+.ds-body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  line-height: var(--lh-body);
+  color: var(--color-txt-secondary);
+}
+.ds-small {
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  line-height: var(--lh-body);
+  color: var(--color-txt-secondary);
+}
+/* The 10-11px uppercase eyebrow used throughout TabZen */
+.ds-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-10);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-txt-muted);
+}
+.ds-affirm {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-16);
+  color: var(--color-accent-bright);
+  opacity: 0.65;
+}
+.ds-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  color: var(--color-txt-secondary);
+}
+
+/* ============================================================
+   Shadows — composed from --shadow-color + --shadow-strength
+   ============================================================ */
+:root {
+  --shadow-1: 0 1px 2px rgba(var(--shadow-color), calc(var(--shadow-strength-1) * 0.5));
+  --shadow-2: 0 4px 12px rgba(var(--shadow-color), var(--shadow-strength-1));
+  --shadow-3: 0 12px 32px rgba(var(--shadow-color), var(--shadow-strength-2));
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* ============================================================
+   Globals
+   ============================================================ */
+* { scrollbar-width: thin; scrollbar-color: var(--color-canvas-active) transparent; }
+::selection { background: var(--selection-bg); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }

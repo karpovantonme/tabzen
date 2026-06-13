@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output (the loadable extension is built into dist/)
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.local
+
+# Env
+.env
+.env.*
